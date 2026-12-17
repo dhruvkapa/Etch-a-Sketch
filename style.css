@@ -18,11 +18,7 @@ body {
     background-color: #FFFAFA;
 
 }
-/*
-16 x 16 boxes means that I need 256 boxes to fit 
-Though I actually want the grid to be a certain size, for example 500px by 500px; and then make the boxes inside the grid
-smaller
-*/
+
 .box {
     box-sizing: border-box;
     width:calc(350px/16); 
@@ -30,3 +26,9 @@ smaller
     border:1px solid #E5E4E2;
     
 }
+
+.is-hovered {
+    background-color: #000000;
+
+}
+
