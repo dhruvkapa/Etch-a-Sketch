@@ -11,20 +11,6 @@ for(let i=1; i < 257; i ++){
     
 }
 
-// We will now work on the hover effect
-// What we want is to make it so that 
-/*
-1. When we hover on the associated square we call a function
-2. This function will change the square color to black #000000
-
-The question is how do we make it so that the hover effect applies to a certain class
-It's just a css transform tool that we use, no javascript. 
-The problem is that it's not permanent, how do we make it permanent
-
-The strange thing is now that it only highlights the first box and not all the other boxes
-*/
-
-
 document.querySelectorAll('.box').forEach((box) => {
     box.addEventListener('mouseenter', () => {
     box.classList.add('is-hovered');
@@ -32,5 +18,23 @@ document.querySelectorAll('.box').forEach((box) => {
 })
 })
 
+/*
+Now what I want to do is add a button for making a gradient effect, where the color starts grey and gets darker 
+with each over
 
+1. Create a button with the word "Gradient Effect"
+2. When you click this button, a function should execute that
+    - Resets the grid back to the original color
+    - then every hover effect causes the color to get darker
 
+*/
+
+let button = document.querySelector(".gradient-effect");
+
+button.addEventListener("click", (event) => {
+    // Reset the grid back to original color
+    document.querySelectorAll('.box').forEach((box) => {
+    box.classList.remove('is-hovered');
+
+})
+});
