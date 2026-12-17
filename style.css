@@ -8,22 +8,25 @@ body {
 }
 
 .outer-grid{
-    
+    overflow: hidden;
     display: flex;
     flex-wrap: wrap;
-    min-height: 100dvh;
-    width:100vw;
+    margin: 0 auto;
+    min-height: 350px;
+    width:350px;
     box-sizing: border-box;
     background-color: #D3D0CB;
 
 }
 /*
 16 x 16 boxes means that I need 256 boxes to fit 
+Though I actually want the grid to be a certain size, for example 500px by 500px; and then make the boxes inside the grid
+smaller
 */
 .box {
     box-sizing: border-box;
-    width:calc(100vw / 17);
-    height:50px;
+    width:calc(350px/16); 
+    height:350px/16;
     border:1px solid #59656F;
-    flex: 0 0 calc((100%-32)/16);
+    
 }
