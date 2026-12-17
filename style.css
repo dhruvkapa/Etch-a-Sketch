@@ -15,7 +15,7 @@ body {
     min-height: 350px;
     width:350px;
     box-sizing: border-box;
-    background-color: #D3D0CB;
+    background-color: #FFFAFA;
 
 }
 /*
@@ -27,6 +27,6 @@ smaller
     box-sizing: border-box;
     width:calc(350px/16); 
     height:350px/16;
-    border:1px solid #59656F;
+    border:1px solid #E5E4E2;
     
 }
