@@ -1,18 +1,29 @@
 h1 {
     text-align: center;
 }
+body {
+    /* removes gap in the webpage */
+    margin:0;
+    padding:0;
+}
 
 .outer-grid{
+    
     display: flex;
+    flex-wrap: wrap;
     min-height: 100dvh;
-    width:100%;
-    border:2px;
+    width:100vw;
+    box-sizing: border-box;
     background-color: #D3D0CB;
 
 }
-
+/*
+16 x 16 boxes means that I need 256 boxes to fit 
+*/
 .box {
     box-sizing: border-box;
-    width:50px;
+    width:calc(100vw / 17);
     height:50px;
+    border:1px solid #59656F;
+    flex: 0 0 calc((100%-32)/16);
 }

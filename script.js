@@ -5,7 +5,7 @@ let divNumber = 1;
 let outerGrid = document.querySelector(".outer-grid");
 
 //This creates a box with associated classnames
-for(let i=1; i < 17; i ++){
+for(let i=1; i < 257; i ++){
     let div = document.createElement('div');
     div.classList.add("box","box" + divNumber);
     outerGrid.append(div);
@@ -13,9 +13,4 @@ for(let i=1; i < 17; i ++){
     
 }
 
-// I want to make the parent container the "outer-grid" class to have a certain width that fits all 
-// the elements on the page
-// Well firstly, we know that the parent container is a square
-// So we have to make the height and width a square and then fit the elements inside the square
-
-// How do we make the parent container a square
+// The grid itself is 16x16 which means 16 boxes by 16 boxes
