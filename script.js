@@ -11,12 +11,14 @@ for(let i=1; i < 257; i ++){
     
 }
 
+
 document.querySelectorAll('.box').forEach((box) => {
     box.addEventListener('mouseenter', () => {
     box.classList.add('is-hovered');
 
 })
 })
+
 
 /*
 Now what I want to do is add a button for making a gradient effect, where the color starts grey and gets darker 
@@ -29,12 +31,20 @@ with each over
 
 */
 
-let button = document.querySelector(".gradient-effect");
+let gradientEffect = document.querySelector(".gradient-effect");
 
-button.addEventListener("click", (event) => {
+gradientEffect.addEventListener("click", (event) => {
     // Reset the grid back to original color
     document.querySelectorAll('.box').forEach((box) => {
     box.classList.remove('is-hovered');
+    //Make the gradient-effect button active
+    box.classList.add("gradient-effect-active");
+
 
 })
 });
+
+box,
+
+// What do I want to do now that gradient-effect-active is a class
+// I want to start at 
