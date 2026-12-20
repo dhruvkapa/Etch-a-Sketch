@@ -12,27 +12,46 @@ for(let i=1; i < 257; i ++){
 }
 
 let box = document.querySelectorAll(".box");
-let rgbButton = document.querySelector(".rgb-button"); // This selects the rgb button
 let setRGB = false;
-document.querySelectorAll('.box').forEach((box) => {
+let rgbButton = document.querySelector(".rgb-button");
+
+let listenForMouseEnter = function () {
     box.addEventListener('mouseenter', () => {
     // What this does is whenever the mouse hovers over the element, the classname 'is-hovered' is added
     // This is constantly checked always listening
-    if(box.className != 'is-hovered'){
-        box.classList.add('is-hovered');
+    if(box.className != 'color-black'){
+        box.classList.add('color-black');
 
+    }  
+
+     if(box.className != 'rgb' && setRGB == true) {
+        // turn off color-black
+        box.classList.remove('color-black');
+        box.classList.add("rgb");
     }
+
+}
+document.querySelectorAll('.box').forEach((box) => {
+    
 
     rgbButton.addEventListener("click", () => {
         setRGB = true;
     })
-
-    if(setRGB == true){
-        box.classList.add("rgb");
-    }
     
+
+   
+    box.addEventListener("mouseleave", () => {
+        if(box.className == 'color-black'){
+            // do nothing, keep it black
+
+        } else if (box.classList == 'rgb'){
+            // 
+        }
+    })
+   
 })
 })
 
 // When I click on the button "Random Colors" I want it to randomly generate colors for the boxes
 
+/* I was thinking of the solution of just having things toggled. */
