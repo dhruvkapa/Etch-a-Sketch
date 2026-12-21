@@ -20,18 +20,30 @@ let rgbButton = document.querySelector(".rgb-button");
 let opacityButton = document.querySelector(".opacity");
 let setOpacity = false;
 
-let isHovered = true;
+
+let blackButton = document.querySelector(".is-hovered");
+let setBlack = false;
 
 rgbButton.addEventListener("click", () => {
         setRGB = true;
+        setBlack = false;
         console.log("Rgb button clicked");
     })
     
+blackButton.addEventListener("click", () => {
+    setBlack = true;
+    setRGB = false;
+    console.log("black button clicked");
+
+})
+
 opacityButton.addEventListener("click", () => {
     setOpacity = true;
     console.log("opacity button clicked");
 
 })
+
+
 
 
 
@@ -44,37 +56,21 @@ function randomRGBColor() {
 }
 
 
+
 box.forEach((box) => {
     box.addEventListener('mouseenter', () => {
     
     if(setRGB) {
-        isHovered = false;
-        setOpacity = false;
-        box.style.backgroundColor = randomRGBColor();
-        console.log(setRGB);
-    }
-    
-    if(setOpacity) {
-        isHovered = false;
-        setRGB = false;
-        // I am confused on how to setopacity to get darker each time
-        // should i use a function? 
-         /* 
-            What will the function do? 
-            The function sets the box.style.opacity to be + 0.1
-            When I tried that it permanently sets the opacity higher so every next box is darker
-
-        */
-       box.style.backgroundColor = "grey";
         
+        box.style.backgroundColor = randomRGBColor();
     }
 
-    if(isHovered) {
-        setRGB = false;
-        setOpacity = false;
+    if(setBlack){
+        
         box.style.backgroundColor = "#000000";
     }
     
+
     
 
 
