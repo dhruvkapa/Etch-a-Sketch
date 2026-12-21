@@ -10,17 +10,75 @@ for(let i=1; i < 257; i ++){
     divNumber += 1;
     
 }
-
 let box = document.querySelectorAll(".box");
 
-document.querySelectorAll('.box').forEach((box) => {
-    box.addEventListener('mouseenter', () => {
-    // What this does is whenever the mouse hovers over the element, the classname 'is-hovered' is added
-    // This is constantly checked always listening
-    if(box.className != 'is-hovered'){
-        box.classList.add('is-hovered');
 
+let setRGB = false;
+let rgbButton = document.querySelector(".rgb-button");
+
+
+let opacityButton = document.querySelector(".opacity");
+let setOpacity = false;
+
+let isHovered = true;
+
+rgbButton.addEventListener("click", () => {
+        setRGB = true;
+        console.log("Rgb button clicked");
+    })
+    
+opacityButton.addEventListener("click", () => {
+    setOpacity = true;
+    console.log("opacity button clicked");
+
+})
+
+
+
+function randomRGBColor() {
+    let r = Math.random() * 255;
+    let g = Math.random() * 255;
+    let b = Math.random() * 255;
+
+    return "rgb(" +  r + "," + g + "," + b + ")";
+}
+
+
+box.forEach((box) => {
+    box.addEventListener('mouseenter', () => {
+    
+    if(setRGB) {
+        isHovered = false;
+        setOpacity = false;
+        box.style.backgroundColor = randomRGBColor();
+        console.log(setRGB);
     }
     
+    if(setOpacity) {
+        isHovered = false;
+        setRGB = false;
+        // I am confused on how to setopacity to get darker each time
+        // should i use a function? 
+         /* 
+            What will the function do? 
+            The function sets the box.style.opacity to be + 0.1
+            When I tried that it permanently sets the opacity higher so every next box is darker
+
+        */
+       box.style.backgroundColor = "grey";
+        
+    }
+
+    if(isHovered) {
+        setRGB = false;
+        setOpacity = false;
+        box.style.backgroundColor = "#000000";
+    }
+    
+    
+
+
+   
 })
 })
+
