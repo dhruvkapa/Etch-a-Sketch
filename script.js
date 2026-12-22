@@ -12,64 +12,15 @@ for(let i=1; i < 257; i ++){
 }
 let box = document.querySelectorAll(".box");
 
-
-let setRGB = false;
-let rgbButton = document.querySelector(".rgb-button");
-
-
-let opacityButton = document.querySelector(".opacity");
-let setOpacity = false;
-
-let isHovered = true;
-
-rgbButton.addEventListener("click", () => {
-        setRGB = true;
-        console.log("Rgb button clicked");
-    })
-    
-opacityButton.addEventListener("click", () => {
-    setOpacity = true;
-    console.log("opacity button clicked");
-
-})
-
-
-
-function randomRGBColor() {
-    let r = Math.random() * 255;
-    let g = Math.random() * 255;
-    let b = Math.random() * 255;
-
-    return "rgb(" +  r + "," + g + "," + b + ")";
-}
-
-
-box.forEach((box) => {
+document.querySelectorAll('.box').forEach((box) => {
     box.addEventListener('mouseenter', () => {
-    
-    if(setRGB) {
-        isHovered = false;
-        setOpacity = false;
-        box.style.backgroundColor = randomRGBColor();
-        console.log(setRGB);
+    // What this does is whenever the mouse hovers over the element, the classname 'is-hovered' is added
+    // This is constantly checked always listening
+    if(box.className != 'is-hovered'){
+        box.classList.add('is-hovered');
+
     }
     
-    if(setOpacity) {
-        isHovered = false;
-        setRGB = false;
-        
-    }
-
-    if(isHovered) {
-        setRGB = false;
-        setOpacity = false;
-        box.style.backgroundColor = "#000000";
-    }
-    
-    
-
-
-   
 })
 })
 
