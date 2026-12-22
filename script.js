@@ -27,19 +27,27 @@ let setBlack = false;
 rgbButton.addEventListener("click", () => {
         setRGB = true;
         setBlack = false;
+        setOpacity = false;
         console.log("Rgb button clicked");
     })
     
-blackButton.addEventListener("click", () => {
+blackButton.addEventListener("click", (event) => {
     setBlack = true;
     setRGB = false;
-    console.log("black button clicked");
+    setOpacity = false;
+    // console.log("black button clicked");
+    
 
 })
 
-opacityButton.addEventListener("click", () => {
+opacityButton.addEventListener("click", (event) => {
     setOpacity = true;
-    console.log("opacity button clicked");
+    setBlack = false; 
+    setRGB = false;
+    // reset grid to original color;
+    
+    // console.log("opacity button clicked");
+
 
 })
 
@@ -57,8 +65,9 @@ function randomRGBColor() {
 
 
 
+
 box.forEach((box) => {
-    box.addEventListener('mouseenter', () => {
+    box.addEventListener('mouseenter', (event) => {
     
     if(setRGB) {
         
@@ -66,10 +75,36 @@ box.forEach((box) => {
     }
 
     if(setBlack){
+        if(setOpacity == true){
+            setOpacity = false;
+            
+            console.log("this runs!");
+        }
         
+        event.currentTarget.style.opacity = 1; // this is referring to the box
+        event.currentTarget.classList.add("set-opacity-black");
         box.style.backgroundColor = "#000000";
+        
+        console.log(event.currentTarget.style.opacity);
+
     }
     
+    if(setOpacity){
+        // reset the grid back to original color
+    
+        // when you toggle this, when the box is grey, the opacity is something like 0.1
+        // so when you change the box.style.background = black its black but with opacity 0.1
+    
+        event.currentTarget.classList.remove("set-opacity-black");
+        let currentOpacity = Number(event.currentTarget.style.opacity);
+    
+        console.log(currentOpacity);
+        box.style.backgroundColor = "#000000";
+        event.currentTarget.style.opacity = Math.min(currentOpacity + 0.1, 1);      
+
+      
+        
+    }
 
     
 
