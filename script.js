@@ -32,7 +32,8 @@ rgbButton.addEventListener("click", () => {
         console.log("Rgb button clicked");
 
         box.forEach((box) => {
- 
+            box.style.backgroundColor = "rgb(255, 255, 255)";
+            box.style.border = "1px solid #E5E4E2;"
             box.style.opacity = 1;
         
         
@@ -44,8 +45,10 @@ blackButton.addEventListener("click", (event) => {
     setRGB = false;
     setOpacity = false;
     // console.log("black button clicked");
+   
     box.forEach((box) => {
- 
+        box.style.backgroundColor = "rgb(255, 255, 255)";
+        box.style.border = "1px solid #E5E4E2;"
         box.style.opacity = 1;
         
         
