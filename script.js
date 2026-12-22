@@ -28,7 +28,15 @@ rgbButton.addEventListener("click", () => {
         setRGB = true;
         setBlack = false;
         setOpacity = false;
+        
         console.log("Rgb button clicked");
+
+        box.forEach((box) => {
+ 
+            box.style.opacity = 1;
+        
+        
+    })
     })
     
 blackButton.addEventListener("click", (event) => {
@@ -36,6 +44,12 @@ blackButton.addEventListener("click", (event) => {
     setRGB = false;
     setOpacity = false;
     // console.log("black button clicked");
+    box.forEach((box) => {
+ 
+        box.style.opacity = 1;
+        
+        
+    })
     
 
 })
@@ -45,9 +59,23 @@ opacityButton.addEventListener("click", (event) => {
     setBlack = false; 
     setRGB = false;
     // reset grid to original color;
-    
+    /* 
+        - when i click this, the grid should revert back to original
+        - the background color should be back to #FFFFFF
+        - there should be the border of #E5E4E2
+        
+    */
     // console.log("opacity button clicked");
 
+    // reset the current opacity back to 0.0 for each box;
+
+    box.forEach((box) => {
+        box.style.backgroundColor = "rgb(255, 255, 255)";
+        box.style.border = "1px solid #E5E4E2;"
+        box.style.opacity = 0.1;
+        
+        
+    })
 
 })
 
@@ -96,6 +124,7 @@ box.forEach((box) => {
         // so when you change the box.style.background = black its black but with opacity 0.1
     
         event.currentTarget.classList.remove("set-opacity-black");
+        box.style.backgroundColor = "#FFFFFF";
         let currentOpacity = Number(event.currentTarget.style.opacity);
     
         console.log(currentOpacity);
