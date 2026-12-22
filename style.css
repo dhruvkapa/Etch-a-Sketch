@@ -31,3 +31,7 @@ body {
 .set-opacity-black {
     opacity:1;
 }
+
+.buttons {
+    text-align: center;
+}
