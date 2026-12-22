@@ -1,4 +1,10 @@
 
+let getH1 = document.querySelector(`h1`);
+
+getH1.addEventListener("mouseenter", ()=> {
+    getH1.style.color = randomRGBColor();
+})
+
 let divNumber = 1;
 let outerGrid = document.querySelector(".outer-grid");
 
