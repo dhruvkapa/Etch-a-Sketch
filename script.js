@@ -1,12 +1,24 @@
-
 let getH1 = document.querySelector(`h1`);
+
+let divNumber = 1;
+let outerGrid = document.querySelector(".outer-grid");
+let gridSize = 0;
+
+let setRGB = false;
+let rgbButton = document.querySelector(".rgb-button");
+
+let opacityButton = document.querySelector(".opacity");
+let setOpacity = false;
+
+let blackButton = document.querySelector(".is-hovered");
+let setBlack = false;
+
 
 getH1.addEventListener("mouseenter", ()=> {
     getH1.style.color = randomRGBColor();
 })
 
-let divNumber = 1;
-let outerGrid = document.querySelector(".outer-grid");
+
 
 //This creates a box with associated classnames
 for(let i=1; i < 257; i ++){
@@ -16,19 +28,43 @@ for(let i=1; i < 257; i ++){
     divNumber += 1;
     
 }
+
+function changeGridSize() {
+  for (let i = 1; i <= gridSize ** 2; i++) {
+    let div = document.createElement('div');
+    div.classList.add('box', 'box' + divNumber);
+    
+    // Style the 'div' variable directly
+    div.style.width = "calc(350px / " + gridSize + ")";
+    div.style.height = "calc(350px / " + gridSize + ")";
+    
+    outerGrid.append(div);
+    divNumber += 1;
+  }
+}
+
 let box = document.querySelectorAll(".box");
 
 
-let setRGB = false;
-let rgbButton = document.querySelector(".rgb-button");
+let gridButton = document.querySelector(".grid-button");
 
+gridButton.addEventListener("click", ()=> {
+    //reset outer grid
 
-let opacityButton = document.querySelector(".opacity");
-let setOpacity = false;
+    let userAnswer = prompt("Enter the grid size, e.g. 10 (max 100)");
 
+    if(userAnswer > 100 || userAnswer < 1) {
+        userAnswer = prompt("Enter the grid size, e.g. 10 (max 100)");
+    } else {
+        // user entered a valid number
+        outerGrid.replaceChildren();
+        gridSize = userAnswer;
+        divNumber = 1;
+        changeGridSize();
+    }
 
-let blackButton = document.querySelector(".is-hovered");
-let setBlack = false;
+})
+
 
 rgbButton.addEventListener("click", () => {
         setRGB = true;
